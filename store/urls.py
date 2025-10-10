@@ -15,5 +15,13 @@ urlpatterns = [
     path('categories/update/<int:pk>/',CategoryUpdateView.as_view(), name="update_category"),
     
     # http://127.0.0.1:8000/api/categories/delete/1
-    path('categories/delete/<int:pk>/',CategoryDeleteView.as_view(), name="delete_category" )
+    path('categories/delete/<int:pk>/',CategoryDeleteView.as_view(), name="delete_category" ),
+    
+    # get and add product api
+    # http://127.0.0.1:8000/api/products/
+    path('products/', ProductCreateListView.as_view(),name="list_and_product"),
+    
+    # get single product, update delete and product
+    # http://127.0.0.1:8000/api/products/1/
+    path('products/<int:pk>/',ProductRetriveUpdateDeleteView.as_view(),name="product_retrive_update_delete")
 ]

@@ -1,6 +1,6 @@
 from rest_framework import generics
-from .models import Category
-from .serializers import CategorySerializers
+from .models import *
+from .serializers import *
 
 # Create your views here.
 
@@ -28,5 +28,16 @@ class CategoryUpdateView(generics.UpdateAPIView):
     
 # delete category
 class CategoryDeleteView(generics.DestroyAPIView):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializers
+    
+    
+# getting and adding new products
+class ProductCreateListView(generics.ListCreateAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializers
+    
+# retrive, update and delete product
+class ProductRetriveUpdateDeleteView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializers
