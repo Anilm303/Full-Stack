@@ -1,6 +1,8 @@
 from rest_framework import generics
 from .models import *
 from .serializers import *
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import filters
 
 # Create your views here.
 
@@ -36,6 +38,13 @@ class CategoryDeleteView(generics.DestroyAPIView):
 class ProductCreateListView(generics.ListCreateAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializers
+    
+    filter_backends = [DjangoFilterBackend,filters.SearchFilter,filters.OrderingFilter]
+    filterset_fields = ['category']  # http://127.0.0.1:8000/api/products/?category=category_id
+    
+    search_fields = ['name','discription']  # http://127.0.0.1:8000/api/products/?search=product_name or discription name
+    
+    ordering_fields = ['created_at', 'price']# http://127.0.0.1:8000/api/products/?odering=-created_at or created_at or -price or price
     
 # retrive, update and delete product
 class ProductRetriveUpdateDeleteView(generics.RetrieveUpdateDestroyAPIView):
