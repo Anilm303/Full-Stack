@@ -3,6 +3,7 @@ from .models import *
 from .serializers import *
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters
+from .filter import ProductFilter
 
 # Create your views here.
 
@@ -40,7 +41,9 @@ class ProductCreateListView(generics.ListCreateAPIView):
     serializer_class = ProductSerializers
     
     filter_backends = [DjangoFilterBackend,filters.SearchFilter,filters.OrderingFilter]
-    filterset_fields = ['category']  # http://127.0.0.1:8000/api/products/?category=category_id
+    # filterset_fields = ['category']  # http://127.0.0.1:8000/api/products/?category=category_id
+    
+    filterset_class = ProductFilter #coustom filter 
     
     search_fields = ['name','discription']  # http://127.0.0.1:8000/api/products/?search=product_name or discription name
     
@@ -48,5 +51,5 @@ class ProductCreateListView(generics.ListCreateAPIView):
     
 # retrive, update and delete product
 class ProductRetriveUpdateDeleteView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Category.objects.all()
-    serializer_class = CategorySerializers
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializers

@@ -2,26 +2,29 @@ from django.urls import path
 from .views import *
 
 urlpatterns = [
-    # http://127.0.0.1:8000/api/categories/
-    path('categories/',CategoryListView.as_view(), name="category_lists"),
+    # ---------------- CATEGORY ----------------
+    # List all categories
+    path('categories/', CategoryListView.as_view(), name="category_lists"),
     
-    # http://127.0.0.1:8000/api/categories/add
-    path('categories/add/',CategoryCreateView.as_view(), name="add_category"),
+    # Add a new category
+    path('categories/add/', CategoryCreateView.as_view(), name="add_category"),
     
-    # http://127.0.0.1:8000/api/categories/1
-    path('categories/<int:pk>/',CategoryRetrieveView.as_view(),name="single_category"),
+    # Retrieve single category
+    path('categories/<int:pk>/', CategoryRetrieveView.as_view(), name="single_category"),
     
-    # http://127.0.0.1:8000/api/categories/update/1 
-    path('categories/update/<int:pk>/',CategoryUpdateView.as_view(), name="update_category"),
+    # Update a category
+    path('categories/update/<int:pk>/', CategoryUpdateView.as_view(), name="update_category"),
     
-    # http://127.0.0.1:8000/api/categories/delete/1
-    path('categories/delete/<int:pk>/',CategoryDeleteView.as_view(), name="delete_category" ),
+    # Delete a category
+    path('categories/delete/<int:pk>/', CategoryDeleteView.as_view(), name="delete_category"),
     
-    # get and add product api
-    # http://127.0.0.1:8000/api/products/
-    path('products/', ProductCreateListView.as_view(),name="list_and_product"),
+    # ---------------- PRODUCT ----------------
+    # List all products / Add new product
+    path('products/', ProductCreateListView.as_view(), name="list_and_product"),
     
-    # get single product, update delete and product
-    # http://127.0.0.1:8000/api/products/1/
-    path('products/<int:pk>/',ProductRetriveUpdateDeleteView.as_view(),name="product_retrive_update_delete")
+    # Retrieve / Update / Delete single product safely
+    path('products/<int:pk>/', ProductRetriveUpdateDeleteView.as_view(), name="product_retrieve_update_delete"),
+    
+    # Optional: separate endpoint for deleting product (if you want)
+    # path('products/delete/<int:pk>/', ProductDeleteView.as_view(), name="delete_product"),
 ]
