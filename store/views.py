@@ -41,11 +41,11 @@ class ProductCreateListView(generics.ListCreateAPIView):
     serializer_class = ProductSerializers
     
     filter_backends = [DjangoFilterBackend,filters.SearchFilter,filters.OrderingFilter]
-    # filterset_fields = ['category']  # http://127.0.0.1:8000/api/products/?category=category_id
+    filterset_fields = ['category']  # http://127.0.0.1:8000/api/products/?category=category_id
     
     filterset_class = ProductFilter #coustom filter 
     
-    search_fields = ['name','discription']  # http://127.0.0.1:8000/api/products/?search=product_name or discription name
+    search_fields = ['name', 'description'] # http://127.0.0.1:8000/api/products/?search=product_name or discription name
     
     ordering_fields = ['created_at', 'price']# http://127.0.0.1:8000/api/products/?odering=-created_at or created_at or -price or price
     
