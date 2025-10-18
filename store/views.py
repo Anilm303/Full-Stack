@@ -4,6 +4,7 @@ from .serializers import *
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters
 from .filter import ProductFilter
+from rest_framework.permissions import IsAuthenticated, IsAdminUser , AllowAny
 
 # Create your views here.
 
@@ -11,28 +12,33 @@ from .filter import ProductFilter
 class CategoryListView(generics.ListAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializers
+    permission_classes = [AllowAny]
     
 # adding new category
 class CategoryCreateView(generics.CreateAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializers
+    permission_classes = [IsAdminUser] #only admin can add new category
     
     
 # getting single category
 class CategoryRetrieveView(generics.RetrieveAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializers
+    permission_classes = [AllowAny]
     
 
 # update category
 class CategoryUpdateView(generics.UpdateAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializers
+    permission_classes = [IsAdminUser]
     
 # delete category
 class CategoryDeleteView(generics.DestroyAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializers
+    permission_classes = [IsAdminUser]
     
     
 # getting and adding new products
