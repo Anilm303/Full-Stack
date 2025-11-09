@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     # app
     'store',
     'users',
+    'cart',
     
 ]
 REST_FRAMEWORK = {
@@ -153,6 +154,6 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(days=5),
-    "REFRESH_TOKEN_LIFETIME": timedelta(days=10),
+    "ACCESS_TOKEN_LIFETIME": timedelta(days=500),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=500),
 }

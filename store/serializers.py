@@ -9,8 +9,11 @@ class CategorySerializers(serializers.ModelSerializer):
         
 #Poducts serializer  
 class ProductSerializers(serializers.ModelSerializer):
-    category = serializers.StringRelatedField() #show category name instad of id
+    # For write: accept category id
+    category = serializers.PrimaryKeyRelatedField(queryset=Category.objects.all())
+    
     class Meta:
         model = Product
         fields = "__all__"
+
         
