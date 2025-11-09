@@ -1,43 +1,49 @@
-from rest_framework import generics
-from .serializers import CartItemSerializer, CartSerializer
+from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from .serializers import CartItemSerializer, CartSerializer
 from .models import Cart, CartItem
 
-# get Cart
+# --------------------------
+# Cart View
+# --------------------------
 class CartView(generics.RetrieveAPIView):
+    """
+    Get the authenticated user's cart along with all cart items.
+    """
     serializer_class = CartSerializer
     permission_classes = [IsAuthenticated]
     
     def get_object(self):
-        # Get or create the user's cart
+        # Get or create a cart for the current user
         cart, _ = Cart.objects.get_or_create(user=self.request.user)
         return cart
 
-# Cart item view -> add item to user's cart (or update its quantity)
+
+# --------------------------
+# Cart Item Create View
+# --------------------------
 class CartItemCreateView(generics.CreateAPIView):
+    """
+    Add a product to the authenticated user's cart.
+    If the product already exists in the cart, increase its quantity.
+    """
     serializer_class = CartItemSerializer
-    permission_classes = [IsAuthenticated] 
-    
-    # Custom logic when a cart item is created
-    def perform_create(self, serializer):
-        # Get or create the user's cart
+    permission_classes = [IsAuthenticated]
+
+    def get_serializer_context(self):
+        # context मार्फत cart instance पठाउने
+        context = super().get_serializer_context()
         cart, _ = Cart.objects.get_or_create(user=self.request.user)
-        
-        # Validate serializer before accessing data
+        context['cart'] = cart
+        return context
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        
-        # Get the product and quantity from validated data
-        product = serializer.validated_data["product"]
-        quantity = serializer.validated_data.get("quantity")
-        
-        # Check if the product already exists in the cart
-        cart_items = CartItem.objects.filter(cart=cart, product=product)
-        
-        if cart_items.exists():
-            # If product already exists, increase its quantity
-            cart_item = cart_items.first()
-            cart_item.quantity += quantity
-            cart_item.save()
-        else:
-            # If new item, save it and link to the user's cart
-            serializer.save(cart=cart)
+        cart_item = serializer.save()
+        return Response({
+            "success": True,
+            "message": "Product added to cart successfully",
+            "cart_item": CartItemSerializer(cart_item).data
+        }, status=status.HTTP_201_CREATED)
