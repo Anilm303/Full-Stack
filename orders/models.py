@@ -29,6 +29,14 @@ class Order(models.Model):
     
     def _str_(self):
         return f"Order #{self.id} by {self.full_name}"
+    
+    def calculate_total(self):
+        # calculate total price from all order items
+        total = sum(item.price for item in self.items.all())
+        self.total_price = total
+        self.save(update_fields=["total_price"])
+        return total
+        
 
 
 # order item model
@@ -43,3 +51,11 @@ class OrderItem(models.Model):
     
     def _str_(self):
         return f"{self.product.name} * {self.quantity}"
+    
+    def save(self,*args,**kwargs):
+        # automatically set price and update orser total
+        self.price = self.product.price * self.quantity
+        super().save(*args,**kwargs)
+        
+        # update total price of the parent order
+        self.order.calculate_total()
