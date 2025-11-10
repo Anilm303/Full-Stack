@@ -32,7 +32,7 @@ class CartItemCreateView(generics.CreateAPIView):
     permission_classes = [IsAuthenticated]
 
     def get_serializer_context(self):
-        # context मार्फत cart instance पठाउने
+        
         context = super().get_serializer_context()
         cart, _ = Cart.objects.get_or_create(user=self.request.user)
         context['cart'] = cart
@@ -47,3 +47,9 @@ class CartItemCreateView(generics.CreateAPIView):
             "message": "Product added to cart successfully",
             "cart_item": CartItemSerializer(cart_item).data
         }, status=status.HTTP_201_CREATED)
+
+# remove cart item
+class CartItemRemoveView(generics.DestroyAPIView):
+    queryset = CartItem.objects.all()
+    serializer_class = CartItemSerializer
+    permission_classes = [IsAuthenticated]

@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'store',
     'users',
     'cart',
+    'orders'
     
 ]
 REST_FRAMEWORK = {
